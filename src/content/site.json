@@ -52,5 +52,13 @@
       "title": "Handover",
       "text": "Documented workflow, short video walkthrough and 7 days of free fixes."
     }
-  ]
+  ],
+  "seo": {
+    "siteUrl": "https://portfolio.oleksii-kalinin-freelance.workers.dev",
+    "pageTitle": "Oleksii Kalinin — n8n Automation Expert",
+    "description": "I build n8n automations: Slack bots, Google Sheets and KoboToolbox syncs, DOCX/PDF generation, AI steps and self-hosted n8n. Based in Ukraine, UTC+2.",
+    "keywords": "n8n, n8n expert, n8n developer, workflow automation, Slack automation, Google Sheets automation, API integration, AI automation",
+    "googleAnalyticsId": "G-VPH95Z702B",
+    "cloudflareAnalyticsToken": "f944a338c21f4151955b90a140801849"
+  }
 }

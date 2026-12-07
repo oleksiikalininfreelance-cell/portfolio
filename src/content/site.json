@@ -1,0 +1,56 @@
+{
+  "name": "Oleksii Kalinin",
+  "title": "n8n Automation Expert",
+  "tagline": "I build n8n automations that remove repetitive work: Slack bots, forms, Google Sheets syncs, document generation and AI steps, running reliably on self-hosted n8n.",
+  "about": "I am the in-house automation engineer at a Ukrainian humanitarian NGO. I design, build and maintain 20+ production workflows on our own n8n server, used daily by field teams, HR, finance and data analysts.",
+  "location": "Kharkiv, Ukraine · UTC+2",
+  "upwork": "",
+  "email": "",
+  "linkedin": "",
+  "telegram": "",
+  "instagram": "",
+  "services": [
+    {
+      "title": "Slack automations",
+      "text": "Bots, slash commands, forms, approvals, alerts and DMs."
+    },
+    {
+      "title": "Google Workspace",
+      "text": "Sheets, Calendar, Drive, Gmail, Docs and Admin SDK."
+    },
+    {
+      "title": "Data pipelines",
+      "text": "KoboToolbox, forms and webhooks to Google Sheets or BigQuery in real time."
+    },
+    {
+      "title": "Document generation",
+      "text": "DOCX, XLSX and PDF from templates with Carbone and Gotenberg."
+    },
+    {
+      "title": "AI inside workflows",
+      "text": "LLM text processing with OpenAI-compatible APIs: Groq, Gemini, OpenAI."
+    },
+    {
+      "title": "Self-hosted n8n",
+      "text": "Docker setup, migration, disk cleanup, execution pruning, troubleshooting."
+    }
+  ],
+  "process": [
+    {
+      "title": "Short call",
+      "text": "We go through the process and find where time is lost."
+    },
+    {
+      "title": "Diagram first",
+      "text": "You approve the workflow logic before I build anything."
+    },
+    {
+      "title": "Build & test",
+      "text": "Error handling, retries and clear node names, tested on real or sample data."
+    },
+    {
+      "title": "Handover",
+      "text": "Documented workflow, short video walkthrough and 7 days of free fixes."
+    }
+  ]
+}

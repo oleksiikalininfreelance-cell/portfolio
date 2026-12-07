@@ -1,0 +1,64 @@
+# Sveltia CMS settings
+# CHANGE THIS LINE: put your GitHub login and the repository name, e.g. oleksii-k/n8n-portfolio
+backend:
+  name: github
+  repo: oleksiikalininfreelance-cell/portfolio
+  branch: main
+
+# Uploaded images go to public/uploads and are served from /uploads
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: content
+    label: Content
+    files:
+      - name: cases
+        label: Portfolio cases
+        file: src/content/cases.json
+        fields:
+          - name: cases
+            label: Cases
+            label_singular: Case
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: role, label: Your role, widget: string, required: false }
+              - { name: description, label: Description, widget: text }
+              - { name: skills, label: Skills, widget: list, required: false }
+              - { name: cover, label: Cover image (1600x1200), widget: image, required: false }
+              - name: gallery
+                label: Extra screenshots
+                widget: list
+                required: false
+                field: { name: image, label: Image, widget: image }
+
+      - name: site
+        label: Site settings
+        file: src/content/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: tagline, label: Tagline, widget: text }
+          - { name: about, label: About, widget: text }
+          - { name: location, label: Location, widget: string, required: false }
+          - { name: upwork, label: Upwork profile URL (https://www.upwork.com/freelancers/~...), widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+          - { name: telegram, label: Telegram (@name or URL), widget: string, required: false }
+          - { name: instagram, label: Instagram (@name or URL), widget: string, required: false }
+          - name: services
+            label: What I build
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: process
+            label: How I work
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }

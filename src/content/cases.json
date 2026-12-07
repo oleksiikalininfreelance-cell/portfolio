@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "title": "Slack Bot That Generates Official Documents",
+      "role": "Automation engineer: bot, templates, self-hosted services",
+      "description": "Problem: business-trip paperwork (memo, order, report) was typed by hand for every trip. Solution: a Slack bot collects the trip details, n8n fills DOCX templates through self-hosted Carbone and converts to PDF with Gotenberg. A small self-hosted service declines Ukrainian names into the right grammatical case, so documents read correctly. Files are returned to the Slack thread. Result: three ready documents per trip, generated automatically instead of typed by hand.",
+      "skills": [
+        "n8n",
+        "Slack",
+        "Docker",
+        "PDF Generation",
+        "JavaScript"
+      ],
+      "cover": "/uploads/case-03.png"
+    },
+    {
+      "title": "AI Text Rewriting Inside Google Sheets (LLM)",
+      "role": "Developer: AI integration and prompt design",
+      "description": "Problem: staff wrote business-trip goals in informal language; official documents needed formal business style. Solution: when a new row appears in Google Sheets, n8n sends the text to an LLM (Groq, OpenAI-compatible API; previously Gemini) with a tuned prompt and writes the rewritten text back to the next column. Retry-on-fail handles rate limits and 503 errors. Result: consistent, formal wording in seconds, at near-zero API cost.",
+      "skills": [
+        "n8n",
+        "Prompt Engineering",
+        "AI",
+        "Google Sheets",
+        "REST API"
+      ],
+      "cover": "/uploads/case-06.png"
+    },
+    {
+      "title": "Absence Requests: Slack + n8n Form + Calendar",
+      "role": "Automation engineer: design, build, deployment",
+      "description": "Problem: staff reported absences in a Slack channel by hand, and someone had to copy every case into a shared Google Calendar. Solution: a Slack Workflow button opens an n8n form (name, dates, reason). n8n validates the dates, posts a formatted card to the channel, looks up the people's emails via the Slack API and creates the calendar event automatically. Bad dates get a private Slack warning instead of a broken event. Result: zero manual copying, one source of truth for who is out.",
+      "skills": [
+        "n8n",
+        "Slack",
+        "Google Calendar",
+        "Webhook",
+        "JavaScript"
+      ],
+      "cover": "/uploads/case-01.png"
+    },
+    {
+      "title": "KoboToolbox to Google Sheets: Real-Time Sync",
+      "role": "Solution architect and developer",
+      "description": "Problem: field teams collect survey data in KoboToolbox, which has no live Google Sheets export, so every form needed IT help. Solution: one universal n8n engine. Kobo REST Services send each submission by webhook, a registry sheet maps form to target spreadsheet, and columns are created from the form's fields automatically. Adding a new form takes a couple of minutes and no code. Result: data in Sheets seconds after submission, for any form structure.",
+      "skills": [
+        "n8n",
+        "KoboToolbox",
+        "Google Sheets",
+        "Webhook",
+        "Data Integration"
+      ],
+      "cover": "/uploads/case-02.png"
+    },
+    {
+      "title": "Data Pipeline Alerts: Power BI, Airbyte, dbt",
+      "role": "Developer: API integration and monitoring",
+      "description": "Problem: Power BI has no webhook for dataset refreshes, so failed refreshes went unnoticed until someone opened a report. Solution: n8n polls the Power BI REST API with an Azure AD service principal, deduplicates by refresh request ID and posts success or failure to Slack with the refresh type and error details. Similar alerts cover Airbyte syncs and dbt runs. Result: the data team learns about a broken pipeline in minutes, not days.",
+      "skills": [
+        "n8n",
+        "Power BI",
+        "REST API",
+        "Slack",
+        "Azure"
+      ],
+      "cover": "/uploads/case-04.png"
+    },
+    {
+      "title": "monday to Google Sheets Sync via GraphQL",
+      "role": "Developer: API integration",
+      "description": "Problem: a project-budget Gantt in monday relied on mirror columns, which native automations and the n8n node cannot read. Solution: n8n queries the monday GraphQL API with display_value for mirror columns, splits items per group, filters them and upserts rows into Google Sheets on a schedule. A second flow turns Slack messages into monday items. Result: budget timelines available in Sheets and reports without manual export.",
+      "skills": [
+        "n8n",
+        "monday.com",
+        "GraphQL",
+        "Google Sheets",
+        "JavaScript"
+      ],
+      "cover": "/uploads/case-05.png"
+    },
+    {
+      "title": "Automated Daily Reports for a Government Body",
+      "role": "Automation engineer: reporting pipeline",
+      "description": "Problem: a daily report for a ministry was assembled by hand from several tables, in DOCX and XLSX formats. Solution: a scheduled n8n workflow (9:00 every day) pulls the data, renders multiple report variants through Carbone templates and delivers the files. A separate workflow pushes operational data to Google BigQuery for analytics. Result: the report arrives on time every morning with no manual assembly.",
+      "skills": [
+        "n8n",
+        "Google Sheets",
+        "BigQuery",
+        "Docker",
+        "Data Integration"
+      ],
+      "cover": "/uploads/case-07.png"
+    },
+    {
+      "title": "Self-Hosted n8n on Docker: Setup & Maintenance",
+      "role": "DevOps for automation infrastructure",
+      "description": "Problem: a self-hosted n8n server ran out of disk space (90 of 97 GB) and workflows started failing. Solution: audit with docker system df, cleanup of old images, execution-data pruning, and moving services onto one Docker network with internal DNS names, so a server IP change no longer breaks workflows. Result: 36 GB freed, stable instance with 20+ active production workflows.",
+      "skills": [
+        "n8n",
+        "Docker",
+        "Linux",
+        "DevOps",
+        "Troubleshooting"
+      ],
+      "cover": "/uploads/case-08.png"
+    }
+  ]
+}

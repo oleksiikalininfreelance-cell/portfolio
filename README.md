@@ -17,13 +17,15 @@ React (Vite) + Sveltia CMS + GitHub Pages. Без сервера і безкош
 
 У репозиторії: **Add file → Upload files** (або «uploading an existing file») → перетягніть **вміст** папки `n8n-portfolio` → **Commit changes**.
 
-## 3. Опублікувати на Cloudflare Pages
+## 3. Опублікувати на Cloudflare (Workers)
 
-1. https://dash.cloudflare.com → **Build → Compute → Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Підключіть GitHub і виберіть репозиторій `portfolio`.
-3. Project name: `oleksii-kalinin` → адреса буде `https://oleksii-kalinin.pages.dev/`.
-4. Framework preset: **Vite**, Build command: `npm run build`, Build output directory: `dist`.
-5. **Save and Deploy**. Кожен новий коміт (зокрема з адмінки) Cloudflare публікує сам.
+У проєкті є файл `wrangler.jsonc`: він каже Cloudflare публікувати папку `dist` як сайт.
+
+1. https://dash.cloudflare.com → **Compute → Workers & Pages** → **Create application** → **From Git repository** → **Continue with GitHub**.
+2. Виберіть репозиторій `portfolio`.
+3. Project name: `portfolio` (має збігатися з `"name"` у `wrangler.jsonc`).
+4. Build command: `npm run build`, Deploy command: `npx wrangler deploy`.
+5. **Deploy**. Адреса: `https://portfolio.<ваш-піддомен>.workers.dev/`. Кожен новий коміт (зокрема з адмінки) Cloudflare публікує сам.
 
 ## 4. (Необов'язково) GitHub Pages замість Cloudflare
 
@@ -35,7 +37,7 @@ React (Vite) + Sveltia CMS + GitHub Pages. Без сервера і безкош
    - Repository access: **Only select repositories** → `portfolio`
    - Permissions → Repository permissions → **Contents: Read and write**
    - Expiration: наприклад, 1 рік
-2. Відкрийте `https://oleksii-kalinin.pages.dev/admin/`
+2. Відкрийте `https://portfolio.<ваш-піддомен>.workers.dev/admin/`
 3. **Sign In with Token** → вставте токен.
 
 Токен зберігається лише у вашому браузері. Нікому його не передавайте і не вставляйте в код. Якщо загубили — видаліть на GitHub і створіть новий.
@@ -85,3 +87,33 @@ npm run dev
 | `public/uploads/` | Картинки |
 | `public/admin/config.yml` | Налаштування адмінки |
 | `src/App.jsx`, `src/styles.css` | Вигляд сайту |
+
+---
+
+## SEO та аналітика
+
+Під час збірки (`npm run build`) сайт:
+- вшиває весь текст сторінки прямо в HTML (так Google і соцмережі бачать його без JavaScript);
+- додає title, description, keywords, canonical, Open Graph і Twitter-картку (прев'ю посилання — `public/og-image.png`);
+- додає структуровані дані JSON-LD (Person + послуги + кейси);
+- створює `sitemap.xml` і `robots.txt` (адмінку закрито від індексації).
+
+Усе налаштовується в адмінці: **Content → Site settings → SEO & analytics**.
+
+### Google Analytics 4
+1. https://analytics.google.com → Admin → **Create property** → Web → адреса сайту.
+2. Скопіюйте **Measurement ID** (`G-XXXXXXX`).
+3. В адмінці вставте його в поле **Google Analytics ID** → Save.
+
+### Cloudflare Web Analytics (без cookies)
+1. Cloudflare → **Analytics & Logs → Web Analytics** → **Add a site** → вкажіть адресу сайту.
+2. Cloudflare покаже JS-сніпет. Скопіюйте з нього лише значення `token` (довгий рядок у лапках).
+3. В адмінці вставте його в поле **Cloudflare Web Analytics token** → Save.
+
+### Google Search Console
+1. https://search.google.com/search-console → **Add property** → **URL prefix** → адреса сайту.
+2. Спосіб підтвердження: **Google Analytics** (якщо GA вже підключено) — найпростіше.
+3. Після підтвердження: **Sitemaps** → введіть `sitemap.xml` → Submit.
+
+### Якщо зміните адресу сайту
+Оновіть поле **Site address** в SEO & analytics, інакше canonical, sitemap і прев'ю посилань вказуватимуть на стару адресу.
